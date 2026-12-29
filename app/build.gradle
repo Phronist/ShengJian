@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'cn.qinjian'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cn.qinjian'
+        minSdk 29
+        targetSdk 35
+        versionCode 44
+        versionName '2.0.8'
+        testInstrumentationRunner 'cn.qinjian.SmokeRunner'
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.04.01')
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core:1.7.8'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'de.sciss:jump3r:1.0.5'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Optional native graphics and gesture tests. The normal JVM suite needs no Android runtime image.
+if (providers.gradleProperty('screenTests').isPresent()) {
+    android.sourceSets.test.java.srcDir('src/screenTest/java')
+    android.testOptions.unitTests.includeAndroidResources = true
+    dependencies { testImplementation 'org.robolectric:robolectric:4.14.1' }
+    tasks.withType(Test).configureEach {
+        forkEvery = 1
+        maxHeapSize = '1200m'
+        if (project.hasProperty('roboDir')) systemProperty 'robolectric.dependency.dir', project.property('roboDir')
+    }
+}
